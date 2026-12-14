@@ -1,4 +1,4 @@
-import { spinResult } from './game.js';
+import { spinResult } from './game.js?v=play3';
 import { apiBase, useEmbeddedAssets } from './config.js';
 
 const find = id => document.getElementById(id);
@@ -17,20 +17,21 @@ let rankSignature = '';
 let celebration = 0;
 let rankRequest = 0;
 let wallRequest = 0;
-let game = { score: 1000, misses: 0, pending: 0, values: [0, 2, 1] };
+let game = { score: 1000, draws: 0, pending: 0, values: [0, 2, 1] };
 
 try {
   const saved = JSON.parse(localStorage.getItem('sports2027-slot'));
   if (Number.isSafeInteger(saved?.score) && saved.score >= 0 &&
-      Number.isInteger(saved.misses) && saved.misses >= 0 && saved.misses <= 3 &&
       [0, 500, 1000].includes(saved.pending) && saved.values?.length === 3 &&
-      saved.values.every(value => [0, 1, 2].includes(value))) game = saved;
+      saved.values.every(value => [0, 1, 2].includes(value))) {
+    const draws = Number.isInteger(saved.draws) && saved.draws >= 0 && saved.draws <= 3 ? saved.draws : 0;
+    game = { score: saved.score, pending: saved.pending, values: saved.values, draws };
+  }
 } catch {}
 
 function updateGame() {
   try { localStorage.setItem('sports2027-slot', JSON.stringify(game)); } catch {}
   find('score').textContent = game.score.toLocaleString('zh-TW');
-  find('pity').textContent = game.misses;
 }
 function showSymbol(reel, symbol) {
   reel.src = images[symbol];
@@ -125,8 +126,8 @@ find('spin').onclick = async () => {
   }
   const refilled = game.score < 50;
   game.score += refilled ? 450 : -50;
-  const result = spinResult(game.misses);
-  const triple = result.misses === 0;
+  const result = spinResult(game.draws);
+  const triple = result.prize >= 500;
   updateGame();
   find('spin-status').textContent = refilled ? '熱血補給 +500，轉動中…' : '熱血轉動中…';
   await Promise.all(reels.map(async (reel, i) => {
@@ -138,7 +139,7 @@ find('spin').onclick = async () => {
     reel.className = '';
     sound([240]);
   }));
-  game = { score: game.score + result.prize, values: result.values, misses: result.misses, pending: triple ? result.prize : 0 };
+  game = { score: game.score + result.prize, values: result.values, draws: Math.min(3, game.draws + 1), pending: triple ? result.prize : 0 };
   updateGame();
   find('spin-status').textContent = result.prize ? (triple ? '熱血三連線 +' : '兩連線 +') + result.prize : '再接再厲！';
   if (triple) {
@@ -231,7 +232,10 @@ async function loadRanks() {
       name.className = 'podium-name';
       const step = create('div', '第 ' + (index + 1) + ' 名 · ' + row.minutes + ' 分');
       step.className = 'step rank-' + (index + 1);
-      item.append(name, step);
+      const trophy = create('span', ['🏆', '🥈', '🥉'][index]);
+      trophy.className = 'podium-trophy';
+      trophy.setAttribute('aria-hidden', 'true');
+      item.append(trophy, name, step);
       return item;
     }));
     find('ranking').replaceChildren(...rows.slice(3).map(row => create('li', row.name + ' · ' + row.minutes + ' 分鐘')));
@@ -289,9 +293,22 @@ async function loadWall() {
         } catch (error) { find('wall-status').textContent = error.message; }
         finally { like.disabled = false; }
       };
-      note.append(create('strong', post.name), create('p', post.message), like);
+      const handle = create('button', '⠿');
+      handle.type = 'button';
+      handle.className = 'note-grab';
+      handle.setAttribute('aria-label', '移動 ' + post.name + ' 的便利貼，可拖動或使用方向鍵');
+      note.append(handle, create('strong', post.name), create('p', post.message), like);
+      const drag = bindDrag(note, handle, find('notes'), {
+        initial: notePositions[post.id],
+        onMove: position => {
+          notePositions[post.id] = position;
+          try { localStorage.setItem('sports2027-note-positions', JSON.stringify(notePositions)); } catch {}
+        }
+      });
+      noteDrags.set(note, drag);
       return note;
     }));
+    requestAnimationFrame(() => window.dispatchEvent(new Event('sports-layout')));
   } catch (error) { if (serial === wallRequest) find('wall-status').textContent = error.message; }
 }
 
@@ -381,10 +398,96 @@ setInterval(() => {
   if (location.hash === '#wall') loadWall();
 }, 12000);
 
+const notePositions = Object.create(null);
+try {
+  const saved = JSON.parse(localStorage.getItem('sports2027-note-positions'));
+  for (const [id, position] of Object.entries(saved || {})) {
+    if (Number.isFinite(position?.x) && Number.isFinite(position?.y)) notePositions[id] = position;
+  }
+} catch {}
+
+function bindDrag(item, handle, area, { initial = { x: 0, y: 0 }, onMove = () => {} } = {}) {
+  let position = initial;
+  let gesture;
+
+  function move(x, y) {
+    const board = area.getBoundingClientRect();
+    const bounds = item.getBoundingClientRect();
+    if (!board.width || !bounds.width) return;
+    const style = getComputedStyle(item);
+    const transform = new DOMMatrixReadOnly(style.transform === 'none' ? undefined : style.transform);
+    const baseX = bounds.left - transform.m41;
+    const baseY = bounds.top - transform.m42;
+    const lowX = board.left - baseX;
+    const lowY = board.top - baseY;
+    const highX = Math.max(lowX, board.right - baseX - bounds.width);
+    const highY = Math.max(lowY, board.bottom - baseY - bounds.height);
+    position = { x: Math.min(highX, Math.max(lowX, x)), y: Math.min(highY, Math.max(lowY, y)) };
+    item.style.transform = 'translate(' + position.x + 'px,' + position.y + 'px)';
+  }
+  handle.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || gesture) return;
+    const style = getComputedStyle(item);
+    const transform = new DOMMatrixReadOnly(style.transform === 'none' ? undefined : style.transform);
+    gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, startX: transform.m41, startY: transform.m42 };
+    item.classList.add('dragging');
+    move(transform.m41, transform.m42);
+    handle.setPointerCapture(event.pointerId);
+  });
+  handle.addEventListener('pointermove', event => {
+    if (gesture?.id === event.pointerId) move(gesture.startX + event.clientX - gesture.x, gesture.startY + event.clientY - gesture.y);
+  });
+  handle.addEventListener('lostpointercapture', event => {
+    if (gesture?.id !== event.pointerId) return;
+    gesture = undefined;
+    item.classList.remove('dragging');
+    onMove(position);
+  });
+  const arrows = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+  handle.addEventListener('keydown', event => {
+    if (!Object.hasOwn(arrows, event.key)) return;
+    const [dx, dy] = arrows[event.key];
+    event.preventDefault();
+    move(position.x + dx * 16, position.y + dy * 16);
+    onMove(position);
+  });
+  return { move, fit: () => move(position.x, position.y), dragging: () => !!gesture };
+}
+
+const noteBoard = find('notes');
+const noteDrags = new WeakMap();
+function fitDraggableNotes() {
+  for (const note of noteBoard.children) noteDrags.get(note)?.fit();
+}
+window.addEventListener('sports-layout', fitDraggableNotes);
+window.addEventListener('resize', fitDraggableNotes);
+window.addEventListener('hashchange', fitDraggableNotes);
+const home = find('home');
+for (const mascot of home.querySelectorAll('.roamer')) {
+  const area = home.querySelector('.roaming-mascots');
+  let nextMove = 0;
+  const drag = bindDrag(mascot, mascot.querySelector('button'), area, {
+    onMove: () => { nextMove = Date.now() + 6000; }
+  });
+  window.addEventListener('resize', drag.fit);
+  function roam() {
+    if (!home.hidden && !document.hidden && !reducedMotion.matches && !drag.dragging() && Date.now() >= nextMove) {
+      const mascotBox = mascot.getBoundingClientRect();
+      const arena = area.getBoundingClientRect();
+      const matrix = new DOMMatrixReadOnly(getComputedStyle(mascot).transform === 'none' ? undefined : getComputedStyle(mascot).transform);
+      const x = Math.random() * Math.max(0, arena.width - mascotBox.width);
+      const y = Math.random() < .5 ? 0 : Math.max(0, arena.height - mascotBox.height);
+      drag.move(x + arena.left - mascotBox.left + matrix.m41, y + arena.top - mascotBox.top + matrix.m42);
+    }
+    setTimeout(roam, 5000 + Math.random() * 4000);
+  }
+  setTimeout(roam, mascot.dataset.wander === 'orange' ? 4000 : 6300);
+}
+
 const lines = ['今天也辛苦啦！', '記得喝口水喔！', '照自己的步調就好！', '替努力的你加個油！', '我們運動場上見！', '動一動，也記得休息！'];
 function mascotMessage() {
   if (!find('home').hidden && !document.hidden) {
-    const bubbles = document.querySelectorAll('figcaption');
+    const bubbles = find('home').querySelectorAll('.roamer figcaption');
     const bubble = bubbles[Math.floor(Math.random() * bubbles.length)];
     bubble.textContent = lines[Math.floor(Math.random() * lines.length)];
     bubble.hidden = false;

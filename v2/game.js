@@ -1,8 +1,8 @@
-export function spinResult(misses, random = Math.random) {
+export function spinResult(completedSpins, random = Math.random) {
   const symbol = () => Math.floor(random() * 3);
-  if (misses >= 3 || random() < .32) {
+  if (completedSpins === 2 || (completedSpins >= 3 && random() < .32)) {
     const value = symbol();
-    return { values: [value, value, value], misses: 0, prize: value === 2 ? 1000 : 500 };
+    return { values: [value, value, value], prize: value === 2 ? 1000 : 500 };
   }
   // Pick uniformly from the 24 outcomes without a triple.
   const outcomes = [];
@@ -14,5 +14,5 @@ export function spinResult(misses, random = Math.random) {
     }
   }
   const values = outcomes[Math.floor(random() * outcomes.length)];
-  return { values, misses: misses + 1, prize: new Set(values).size === 2 ? 100 : 0 };
+  return { values, prize: new Set(values).size === 2 ? 100 : 0 };
 }

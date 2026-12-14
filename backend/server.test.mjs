@@ -7,18 +7,16 @@ import { join } from 'node:path';
 import { createApp, taipeiPeriods } from './server.mjs';
 import { spinResult } from '../v2/game.js';
 
-test('two-symbol matches retain pity, and the fourth consecutive opportunity guarantees a triple', () => {
-  let misses = 0;
-  for (let spin = 0; spin < 3; spin++) {
-    const result = spinResult(misses, () => .5);
-    assert.equal(result.prize, 100);
-    misses = result.misses;
-    assert.equal(misses, spin + 1);
+test('the first two draws cannot hit a triple, draw three must, and later draws remain random', () => {
+  for (const completed of [0, 1]) {
+    for (const random of [0, .31, .5, .9999]) {
+      assert.ok(spinResult(completed, () => random).prize <= 100);
+    }
   }
-  assert.deepEqual(spinResult(misses, () => .9), { values: [2, 2, 2], prize: 1000, misses: 0 });
-  const outcomes = [.319999, .32, .75];
-  assert.equal(spinResult(0, () => outcomes.shift()).prize, 500);
-  assert.equal(spinResult(0, () => outcomes.shift()).misses, 1);
+  assert.deepEqual(spinResult(2, () => .9), { values: [2, 2, 2], prize: 1000 });
+  assert.equal(spinResult(3, () => 0).prize, 500);
+  assert.equal(spinResult(3, () => .32).prize, 100);
+  assert.ok(spinResult(11, () => .999).prize <= 100);
 });
 
 test('Taipei Sunday rolls into Monday at 16:00 UTC', () => {
