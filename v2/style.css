@@ -84,9 +84,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #bde97e;outline-offset:3p
 footer a{color:#fff0cd}
 @media(max-width:720px){
   .hero-intro{grid-template-columns:minmax(0,1fr);gap:17px}
-  .hero h1{font-size:clamp(2.45rem,10vw,4.5rem)}
-  .hero h1 br{display:none}
-  .hero h1{white-space:normal;max-width:11em}
+  .hero h1{font-size:clamp(2rem,10vw,4.5rem)}
   .countdown-grid b{font-size:clamp(1.4rem,6vw,2.2rem)}
   .doors{grid-template-columns:1fr}
   .doors a,.doors a:nth-child(2),.doors a:nth-child(3){padding:9px 13px}
