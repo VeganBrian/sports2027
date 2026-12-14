@@ -14,7 +14,7 @@ const publicAssets = new Map([
   ['style.css', 'text/css; charset=utf-8'], ['app.js', 'text/javascript; charset=utf-8'],
   ['config.js', 'text/javascript; charset=utf-8'], ['game.js', 'text/javascript; charset=utf-8'],
   ['assets/orange.png', 'image/png'], ['assets/green.png', 'image/png'],
-  ['assets/logo.jpg', 'image/jpeg'], ['assets/banner.jpg', 'image/jpeg']
+  ['assets/logo.jpg', 'image/jpeg'], ['assets/banner.jpg', 'image/jpeg'], ['event-poster.png', 'image/png']
 ]);
 class HttpError extends Error {
   constructor(status, message) {

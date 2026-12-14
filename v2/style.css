@@ -161,3 +161,58 @@ footer a{color:#fff0cd}
   .wall-board .note{width:min(78%,230px)}
 }
 @media(prefers-reduced-motion:reduce){.roamer{transition:none}}
+
+/* Stadium decorations and lobby layout */
+.event-brand{display:inline-flex;align-items:center;gap:clamp(6px,1vw,11px);position:relative}
+.brand-mascots{width:clamp(56px,7vw,88px);height:54px;display:inline-grid;place-items:center;flex:none}
+header .brand-mascots img{grid-area:1/1;width:100%;height:100%;aspect-ratio:auto;object-fit:contain;margin:0;background:transparent;border-radius:0;animation:brand-hop 5.6s infinite both}
+header .brand-mascots img+img{animation-delay:-2.8s}
+@keyframes brand-hop{
+  0%,42%{opacity:1;transform:translateY(0)}
+  18%{transform:translateY(-7px)}
+  30%{transform:translateY(-2px)}
+  48%,94%{opacity:0;transform:translateY(5px)}
+  100%{opacity:1;transform:translateY(0)}
+}
+.hero{padding-top:clamp(53px,7.4vw,91px)}
+.lobby-sky{position:absolute;inset:0 0 auto;height:clamp(120px,19vw,210px);overflow:hidden;pointer-events:none}
+.bunting{display:flex;position:absolute;inset:11px 5% auto;height:32px;justify-content:space-between;align-items:start;transform:rotate(-2deg);border-top:2px solid #e7be859c}
+.bunting i{display:block;flex:0 1 clamp(13px,4vw,35px);height:clamp(16px,4vw,37px);clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(155deg,#ffce78,#ef6c21 76%);transform-origin:top center;animation:flag-sway 2.5s ease-in-out infinite alternate}
+.bunting i:nth-child(even){background:linear-gradient(155deg,#d1ed88,#4ca74b 78%);animation-delay:-.9s}
+.bunting i:nth-child(3n){animation-delay:-1.6s}
+@keyframes flag-sway{to{transform:skewX(9deg) scaleY(.86)}}
+.pixel-cloud{position:absolute;top:43px;left:7%;width:clamp(33px,8vw,99px);height:clamp(13px,3.4vw,37px);background:#ffe8a8;opacity:.24;clip-path:polygon(0 58%,13% 58%,13% 36%,27% 36%,27% 17%,39% 17%,39% 0,63% 0,63% 17%,75% 17%,75% 36%,89% 36%,89% 56%,100% 56%,100% 100%,0 100%);animation:cloud-drift 24s linear infinite alternate}
+.pixel-cloud:nth-of-type(3){left:50%;top:64px;opacity:.20;animation-duration:31s;animation-delay:-18s}
+.pixel-cloud:nth-of-type(4){left:83%;top:31px;opacity:.18;animation-duration:36s;animation-delay:-22s}
+@keyframes cloud-drift{from{transform:translateX(-4vw)}to{transform:translateX(12vw)}}
+.hero-intro{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:"details slogan" "countdown slogan";gap:14px clamp(14px,5vw,56px);align-items:center}
+.hero-copy{grid-area:details}
+.hero-copy h1{white-space:normal;letter-spacing:.04em;font-size:clamp(.95rem,2vw,1.45rem);line-height:1.36;margin:0;color:#ffe9bd}
+.event-meta{margin:0 0 7px}
+.hero-tagline{grid-area:slogan;white-space:nowrap;justify-self:end;text-align:right;line-height:1.02;font-size:clamp(1.75rem,4.7vw,4rem);font-weight:950;letter-spacing:-.05em;margin:0;text-shadow:0 0 24px #fea34c3d;color:#fff2ca}
+.hero-tagline span{color:#ffba57;font-size:.82em}
+.countdown{grid-area:countdown}
+.roamer{width:clamp(73px,12vw,144px)}
+.doors a{position:relative;overflow:hidden;isolation:isolate}
+.doors a::before{content:"";position:absolute;inset:-55% auto -55% 0;width:35%;pointer-events:none;z-index:-1;background:linear-gradient(90deg,transparent,#ffe0a066,#fff5de9c,#f1ac4538,transparent);transform:translateX(-145%) skewX(-27deg);animation:metal-glint 8.5s ease-in-out infinite}
+.doors a:nth-child(2)::before{animation-delay:1.4s}
+.doors a:nth-child(3)::before{animation-delay:2.8s}
+@keyframes metal-glint{0%,59%{transform:translateX(-145%) skewX(-27deg)}79%,100%{transform:translateX(410%) skewX(-27deg)}}
+.poster-stage{position:relative;overflow:hidden;isolation:isolate;margin:clamp(22px,5vw,58px) 0 0;padding:clamp(18px,5vw,58px) 12px clamp(20px,6vw,63px);display:grid;justify-items:center;border:1px solid #ffd3856e;border-radius:27px;background:radial-gradient(ellipse at 50% 50%,#53351e,#241611 73%);box-shadow:0 18px 44px #16090077}
+.poster-stage h2{margin:0 0 15px;font-size:clamp(1.1rem,2.55vw,2rem);letter-spacing:.19em;color:#fff5db;text-shadow:0 2px 10px #220d06}
+.stadium-track{position:absolute;z-index:-1;inset:10% -19%;display:grid;place-items:center;transform:rotate(-19deg);pointer-events:none}
+.stadium-track i{grid-area:1/1;width:100%;height:85%;border-radius:46% / 48%;border:2px solid #ffdbb3a8;background:#8e3828;box-shadow:0 0 0 9px #632b1c}
+.stadium-track i:nth-child(2){width:93%;height:77%;background:#9e482e;box-shadow:none}
+.stadium-track i:nth-child(3){width:86%;height:69%;background:#a95536;box-shadow:none}
+.stadium-track i:nth-child(4){width:79%;height:61%;background:#92472d;box-shadow:none}
+.stadium-track i:nth-child(5){width:72%;height:53%;background:#44341e;box-shadow:none}
+.event-poster{display:block;width:min(100%,535px);height:auto;object-fit:contain;border:2px solid #ffe0a17f;box-shadow:0 17px 54px #1b0a06bc}
+@media(max-width:620px){
+  .hero-intro{grid-template-areas:"details slogan" "countdown countdown";gap:13px 7px}
+  .hero-copy h1{font-size:.91rem}
+  .hero-tagline{font-size:clamp(1.23rem,5.8vw,2.16rem)}
+  .event-meta{gap:4px 6px}
+  .event-meta time{padding:2px 4px}
+  .roaming-mascots{inset:35px 7px 56px}
+}
+@media(prefers-reduced-motion:reduce){header .brand-mascots img+img{visibility:hidden}.doors a::before{display:none}}

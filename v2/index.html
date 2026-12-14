@@ -3,18 +3,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第六屆大橘大綠運動會</title>
-<link rel="stylesheet" href="style.css?v=play3">
-<script type="module" src="app.js?v=play4"></script>
-<header><a href="#home"><img data-original="2" alt=""> 大橘大綠運動會</a><nav aria-label="主要導覽"><a href="#home">大廳</a><a href="#slot">熱血拉霸</a><a href="#challenge">運動挑戰</a><a href="#wall">留言牆</a></nav></header>
+<link rel="stylesheet" href="style.css?v=stadium">
+<script type="module" src="app.js?v=stadium"></script>
+<header><a class="event-brand" href="#home"><span class="brand-mascots" aria-hidden="true"><img data-original="0" alt="" width="2048" height="1448"><img data-original="1" alt="" width="2048" height="1448"></span>大橘大綠運動會</a><nav aria-label="主要導覽"><a href="#home">大廳</a><a href="#slot">熱血拉霸</a><a href="#challenge">運動挑戰</a><a href="#wall">留言牆</a></nav></header>
 <main>
 <section id="home">
   <div class="hero">
+    <div class="lobby-sky" aria-hidden="true">
+      <div class="bunting"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="pixel-cloud"></div><div class="pixel-cloud"></div><div class="pixel-cloud"></div>
+    </div>
     <div class="hero-intro">
       <div class="hero-copy">
-        <p class="event-meta"><time datetime="2027-02-28">2027.02.28</time><span>臺中教育大學</span></p>
-        <h1>青春無敵 <span>∞</span><br>熱血揮汗</h1>
-        <h2>第六屆大橘大綠運動會</h2>
+        <p class="event-meta"><time datetime="2027-02-28">2027.02.28</time><span>在臺中教育大學</span></p>
+        <h1>第六屆大橘大綠運動會</h1>
       </div>
+      <p class="hero-tagline">青春無敵 <span>∞</span><br>熱血揮汗</p>
       <div class="countdown" aria-labelledby="countdown-title">
         <h2 id="countdown-title">距離活動日</h2>
         <div class="countdown-grid" id="countdown-clock">
@@ -23,7 +27,6 @@
           <span><b id="countdown-minutes">—</b>分</span>
           <span><b id="countdown-seconds">—</b>秒</span>
         </div>
-        <p id="countdown-note">台灣時間 · 2 月 28 日 00:00</p>
       </div>
     </div>
     <img class="event-banner" data-original="3" alt="第六屆大橘大綠運動會活動橫幅" width="2048" height="409">
@@ -41,6 +44,11 @@
     <a href="#challenge"><span class="door-symbol" aria-hidden="true">↟</span><div><strong>運動挑戰</strong><span>登記分鐘 · 挑戰排行榜</span></div><span class="door-arrow" aria-hidden="true">↗</span></a>
     <a href="#wall"><span class="door-symbol" aria-hidden="true">♡</span><div><strong>青春留言牆</strong><span>留句話為大家加油</span></div><span class="door-arrow" aria-hidden="true">↗</span></a>
   </div>
+  <section class="poster-stage" aria-labelledby="poster-title">
+    <div class="stadium-track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <h2 id="poster-title">活動海報</h2>
+    <img class="event-poster" src="event-poster.png" alt="第六屆大橘大綠運動會活動海報，2027 年 2 月 28 日在臺中教育大學" width="1448" height="2048" loading="lazy" decoding="async">
+  </section>
 </section>
 <section id="slot" hidden>
   <h1>熱血拉霸</h1>

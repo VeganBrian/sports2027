@@ -513,7 +513,6 @@ function updateCountdown() {
   find('countdown-clock').hidden = !showClock;
   find('countdown-title').textContent = showClock ? '距離活動日' :
     now < afterEventDay ? '活動日到了！' : '謝謝你一起熱血揮汗！';
-  find('countdown-note').textContent = showClock ? '台灣時間 · 2 月 28 日 00:00' : '2027.02.28 臺中教育大學';
   for (const [element, unit, maximum] of countdownParts) {
     const whole = Math.floor(remaining / unit);
     element.textContent = String(maximum ? whole % maximum : whole).padStart(2, '0');
