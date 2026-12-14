@@ -1,4 +1,4 @@
-import { spinResult } from './game.js?v=play3';
+import { spinResult } from './game.js?v=play4';
 import { apiBase, useEmbeddedAssets } from './config.js';
 
 const find = id => document.getElementById(id);

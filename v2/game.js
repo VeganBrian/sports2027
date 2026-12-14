@@ -1,4 +1,10 @@
+const misses = [
+  [0, 1, 2], [0, 2, 1], [1, 0, 2],
+  [1, 2, 0], [2, 0, 1], [2, 1, 0]
+];
+
 export function spinResult(completedSpins, random = Math.random) {
+  if (completedSpins < 2) return { values: misses[Math.floor(random() * misses.length)], prize: 0 };
   const symbol = () => Math.floor(random() * 3);
   if (completedSpins === 2 || (completedSpins >= 3 && random() < .32)) {
     const value = symbol();

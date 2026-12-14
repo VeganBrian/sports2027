@@ -7,10 +7,12 @@ import { join } from 'node:path';
 import { createApp, taipeiPeriods } from './server.mjs';
 import { spinResult } from '../v2/game.js';
 
-test('the first two draws cannot hit a triple, draw three must, and later draws remain random', () => {
+test('the first two draws award no points, draw three must, and later draws remain random', () => {
   for (const completed of [0, 1]) {
     for (const random of [0, .31, .5, .9999]) {
-      assert.ok(spinResult(completed, () => random).prize <= 100);
+      const result = spinResult(completed, () => random);
+      assert.equal(result.prize, 0);
+      assert.equal(new Set(result.values).size, 3);
     }
   }
   assert.deepEqual(spinResult(2, () => .9), { values: [2, 2, 2], prize: 1000 });
