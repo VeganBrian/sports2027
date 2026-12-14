@@ -1,9 +1,9 @@
 import { spinResult } from './game.js';
-import { apiBase } from './config.js';
+import { apiBase, useEmbeddedAssets } from './config.js';
 
 const find = id => document.getElementById(id);
 const create = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
-const images = ['orange.png', 'green.png', 'logo.jpg'];
+let images = ['orange.png', 'green.png', 'logo.jpg', 'banner.jpg'].map(name => 'assets/' + name);
 const labels = ['大橘', '大綠', 'Logo'];
 const reels = [...find('reels').querySelectorAll('img')];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -33,7 +33,7 @@ function updateGame() {
   find('pity').textContent = game.misses;
 }
 function showSymbol(reel, symbol) {
-  reel.src = 'assets/' + images[symbol];
+  reel.src = images[symbol];
   reel.alt = labels[symbol];
 }
 function sound(frequencies, length = .12) {
@@ -154,8 +154,21 @@ find('spin').onclick = async () => {
   busy = false;
   find('spin').disabled = false;
 };
-game.values.forEach((value, i) => showSymbol(reels[i], value));
+async function loadOriginalImages() {
+  if (useEmbeddedAssets) {
+    const response = await fetch(new URL('../index.html', import.meta.url));
+    if (!response.ok) throw new Error('無法載入活動原始素材');
+    const legacy = await response.text();
+    const embedded = [...legacy.matchAll(/data:image\/(?:png|jpeg);base64,[A-Za-z0-9+/=]+/g)];
+    if (embedded.length !== images.length) throw new Error('活動原始素材不完整');
+    images = embedded.map(([url]) => url);
+  }
+  for (const image of document.querySelectorAll('img[data-original]')) image.src = images[Number(image.dataset.original)];
+  game.values.forEach((value, i) => showSymbol(reels[i], value));
+  find('spin').disabled = busy;
+}
 updateGame();
+loadOriginalImages().catch(error => { find('spin-status').textContent = error.message; });
 
 function bindForm(id, action) {
   const form = find(id);
