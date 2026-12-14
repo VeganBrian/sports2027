@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第六屆大橘大綠運動會</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+<header><a href="#home"><img data-original="2" alt=""> 大橘大綠運動會</a><nav aria-label="主要導覽"><a href="#home">大廳</a><a href="#slot">熱血拉霸</a><a href="#challenge">運動挑戰</a><a href="#wall">留言牆</a></nav></header>
+<main>
+<section id="home">
+  <div class="hero">
+    <p>2027.02.28 臺中教育大學</p>
+    <h1>青春無敵 <span>∞</span> 熱血揮汗</h1>
+    <h2>第六屆大橘大綠運動會</h2>
+    <div class="mascots"><figure><img data-original="0" alt="大橘"><figcaption hidden></figcaption></figure><img class="banner" data-original="3" alt="第六屆大橘大綠運動會活動橫幅"><figure><img data-original="1" alt="大綠"><figcaption hidden></figcaption></figure></div>
+    <p>報名熱血開跑！我們運動場上見！</p>
+    <a class="button signup" hidden target="_blank" rel="noopener">趕快報名 +1</a><small class="signup-status">正在取得報名資訊</small>
+  </div>
+  <div class="doors"><a href="#slot"><strong>熱血拉霸</strong><span>轉出你的三連線 →</span></a><a href="#challenge"><strong>運動挑戰</strong><span>登記分鐘・挑戰排行榜 →</span></a><a href="#wall"><strong>青春留言牆</strong><span>留一句話為大家加油 →</span></a></div>
+</section>
+<section id="slot" hidden>
+  <h1>熱血拉霸</h1>
+  <div class="machine">
+    <div class="slot-head"><span>熱血積分 <b id="score">1000</b></span><span>保底 <b id="pity">0</b> / 3</span><button id="sound" aria-pressed="true">音效：開</button></div>
+    <div class="reels" id="reels"><img data-original="0" alt="大橘"><img data-original="2" alt="Logo"><img data-original="1" alt="大綠"></div>
+    <p id="spin-status" role="status">準備開跑！</p><button id="spin" disabled>開始抽獎 · 50 分</button>
+  </div>
+  <p>一般三連線機率 32%。連續三次沒有三連線，第四次必中。大橘／大綠三連 +500，Logo 三連 +1000，兩連 +100。積分低於 50 免費補 500。</p>
+</section>
+<section id="challenge" hidden>
+  <h1>運動挑戰賽</h1>
+  <form id="exercise" class="panel"><label>姓名<input name="name" required maxlength="24" autocomplete="nickname"></label><label>運動分鐘<input name="minutes" type="number" required min="1" max="300" step="1" inputmode="numeric"></label><button>登記運動</button><button type="button" id="personal">查詢個人成就</button><p role="status"></p></form>
+  <div id="achievements" class="panel" hidden></div>
+  <div class="panel"><h2>熱血排行榜</h2><div id="periods"><button data-period="today" aria-pressed="true">今日</button><button data-period="week" aria-pressed="false">本週</button><button data-period="all" aria-pressed="false">總累積</button></div><p>台灣時間 · 本週從星期一開始</p><div id="podium"></div><ol id="ranking" start="4"></ol><p id="rank-status" role="status"></p></div>
+</section>
+<section id="wall" hidden>
+  <h1>青春留言牆</h1>
+  <form id="message-form" class="panel"><label>姓名<input name="name" required maxlength="24" autocomplete="nickname"></label><label>留言<textarea name="message" required maxlength="240" rows="3"></textarea></label><button>發布留言</button><p role="status"></p></form>
+  <p id="wall-status" role="status"></p><div class="notes" id="notes"></div>
+</section>
+<section id="admin" hidden>
+  <h1>活動管理</h1>
+  <form id="login" class="panel"><label>管理密碼<input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="current-password" required></label><button>登入</button><p role="status"></p></form>
+  <div id="dashboard" hidden>
+    <form id="settings" class="panel"><label>報名網址<input name="url" type="url" maxlength="2048" placeholder="https://"></label><button>儲存報名網址</button><button type="button" id="logout">登出</button><p role="status"></p></form>
+    <p id="stats" role="status"></p><h2>運動紀錄</h2><div id="exercise-admin"></div><h2>留言管理</h2><div id="wall-admin"></div>
+  </div>
+</section>
+<footer><a href="#admin">活動管理</a></footer>
+</main>
+<dialog id="promotion"><h2 id="prize"></h2><p>青春無敵 ∞ 熱血揮汗<br>2027.02.28 臺中教育大學</p><h3>第六屆大橘大綠運動會</h3><p>報名熱血開跑！<br>我們運動場上見！</p><a class="button signup" hidden target="_blank" rel="noopener">趕快報名 +1</a><small class="signup-status">正在取得報名資訊</small><button id="continue">繼續抽獎</button></dialog>
+<div id="confetti" aria-hidden="true"></div>
+</html>
