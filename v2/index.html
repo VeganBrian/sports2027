@@ -3,20 +3,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第六屆大橘大綠運動會</title>
-<link rel="stylesheet" href="style.css">
-<script type="module" src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=lobby">
+<script type="module" src="app.js?v=lobby"></script>
 <header><a href="#home"><img data-original="2" alt=""> 大橘大綠運動會</a><nav aria-label="主要導覽"><a href="#home">大廳</a><a href="#slot">熱血拉霸</a><a href="#challenge">運動挑戰</a><a href="#wall">留言牆</a></nav></header>
 <main>
 <section id="home">
   <div class="hero">
-    <p>2027.02.28 臺中教育大學</p>
-    <h1>青春無敵 <span>∞</span> 熱血揮汗</h1>
-    <h2>第六屆大橘大綠運動會</h2>
-    <div class="mascots"><figure><img data-original="0" alt="大橘"><figcaption hidden></figcaption></figure><img class="banner" data-original="3" alt="第六屆大橘大綠運動會活動橫幅"><figure><img data-original="1" alt="大綠"><figcaption hidden></figcaption></figure></div>
-    <p>報名熱血開跑！我們運動場上見！</p>
-    <a class="button signup" hidden target="_blank" rel="noopener">趕快報名 +1</a><small class="signup-status">正在取得報名資訊</small>
+    <div class="hero-intro">
+      <div class="hero-copy">
+        <p class="event-meta"><time datetime="2027-02-28">2027.02.28</time><span>臺中教育大學</span></p>
+        <h1>青春無敵 <span>∞</span><br>熱血揮汗</h1>
+        <h2>第六屆大橘大綠運動會</h2>
+      </div>
+      <div class="countdown" aria-labelledby="countdown-title">
+        <h2 id="countdown-title">距離活動日</h2>
+        <div class="countdown-grid" id="countdown-clock">
+          <span><b id="countdown-days">—</b>天</span>
+          <span><b id="countdown-hours">—</b>時</span>
+          <span><b id="countdown-minutes">—</b>分</span>
+          <span><b id="countdown-seconds">—</b>秒</span>
+        </div>
+        <p id="countdown-note">台灣時間 · 2 月 28 日 00:00</p>
+      </div>
+    </div>
+    <div class="mascots"><figure><img data-original="0" alt="大橘" width="2048" height="1448"><figcaption hidden></figcaption></figure><img class="banner" data-original="3" alt="第六屆大橘大綠運動會活動橫幅" width="2048" height="409"><figure><img data-original="1" alt="大綠" width="2048" height="1448"><figcaption hidden></figcaption></figure></div>
+    <div class="hero-signup">
+      <div><strong>報名熱血開跑！</strong><p>我們運動場上見！</p></div>
+      <a class="button signup" hidden target="_blank" rel="noopener">趕快報名 +1</a><small class="signup-status">正在取得報名資訊</small>
+    </div>
   </div>
-  <div class="doors"><a href="#slot"><strong>熱血拉霸</strong><span>轉出你的三連線 →</span></a><a href="#challenge"><strong>運動挑戰</strong><span>登記分鐘・挑戰排行榜 →</span></a><a href="#wall"><strong>青春留言牆</strong><span>留一句話為大家加油 →</span></a></div>
+  <div class="doors">
+    <a href="#slot"><span class="door-symbol" aria-hidden="true">✦</span><div><strong>熱血拉霸</strong><span>轉出你的三連線</span></div><span class="door-arrow" aria-hidden="true">↗</span></a>
+    <a href="#challenge"><span class="door-symbol" aria-hidden="true">↟</span><div><strong>運動挑戰</strong><span>登記分鐘 · 挑戰排行榜</span></div><span class="door-arrow" aria-hidden="true">↗</span></a>
+    <a href="#wall"><span class="door-symbol" aria-hidden="true">♡</span><div><strong>青春留言牆</strong><span>留句話為大家加油</span></div><span class="door-arrow" aria-hidden="true">↗</span></a>
+  </div>
 </section>
 <section id="slot" hidden>
   <h1>熱血拉霸</h1>

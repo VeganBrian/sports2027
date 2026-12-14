@@ -393,3 +393,28 @@ function mascotMessage() {
   setTimeout(mascotMessage, 5500 + Math.random() * 5000);
 }
 setTimeout(mascotMessage, 2200);
+
+const eventDay = Date.parse('2027-02-28T00:00:00+08:00');
+const afterEventDay = Date.parse('2027-03-01T00:00:00+08:00');
+const countdownParts = [
+  [find('countdown-days'), 86400, null],
+  [find('countdown-hours'), 3600, 24],
+  [find('countdown-minutes'), 60, 60],
+  [find('countdown-seconds'), 1, 60]
+];
+
+function updateCountdown() {
+  const now = Date.now();
+  const remaining = Math.max(0, Math.ceil((eventDay - now) / 1000));
+  const showClock = now < eventDay;
+  find('countdown-clock').hidden = !showClock;
+  find('countdown-title').textContent = showClock ? '距離活動日' :
+    now < afterEventDay ? '活動日到了！' : '謝謝你一起熱血揮汗！';
+  find('countdown-note').textContent = showClock ? '台灣時間 · 2 月 28 日 00:00' : '2027.02.28 臺中教育大學';
+  for (const [element, unit, maximum] of countdownParts) {
+    const whole = Math.floor(remaining / unit);
+    element.textContent = String(maximum ? whole % maximum : whole).padStart(2, '0');
+  }
+  if (showClock || now < afterEventDay) setTimeout(updateCountdown, 1000 - now % 1000);
+}
+updateCountdown();
